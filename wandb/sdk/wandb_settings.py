@@ -2099,7 +2099,7 @@ class Settings(BaseModel, validate_assignment=True):
             if key not in self.__dict__:
                 continue
 
-            if key in ("ignore_globs", "run_tags"):
+            if key in ("ignore_globs", "run_tags", "config_paths"):
                 value = value.split(",")
 
             if value is None:

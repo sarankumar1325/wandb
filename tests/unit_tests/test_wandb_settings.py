@@ -269,6 +269,19 @@ def test_ignore_globs_explicit():
     assert s.ignore_globs == ("foo",)
 
 
+@pytest.mark.parametrize(
+    ("env_value", "expected"),
+    [
+        ("example.yaml", ("example.yaml",)),
+        ("a.yaml,b.yaml", ("a.yaml", "b.yaml")),
+    ],
+)
+def test_config_paths_env(env_value, expected):
+    s = Settings()
+    s.update_from_env_vars({"WANDB_CONFIG_PATHS": env_value})
+    assert tuple(s.config_paths) == expected
+
+
 def test_ignore_globs_env():
     s = Settings()
     s.update_from_env_vars({"WANDB_IGNORE_GLOBS": "foo"})
